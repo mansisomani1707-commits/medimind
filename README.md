@@ -1,67 +1,66 @@
-# MediMind 🧠⚕️
+# 🧠 MediMind — AI Health Assistant
 
-[![Live Demo On Vercel](https://img.shields.io/badge/Live_Demo-medi--mind--nu.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://medi-mind-nu.vercel.app/)
+## 🌐 Live Demo  
+👉 https://medi-mind-nu.vercel.app/
 
-A premium, production-grade clinical decision-support system utilizing Machine Learning for healthcare analytics.
+---
 
-## Overview
-MediMind processes complex medical and diagnostic data to provide predictive cardiovascular insights with interpretable outputs. The platform features a high-end, asymmetric clinical dashboard built with React and Vanilla CSS (designed to feel like a modern, flagship SaaS product), and a robust Machine Learning inference backend executed via FastAPI and scikit-learn.
+## 📌 Overview  
+MediMind is an AI-powered health assistant that predicts the risk of heart disease based on user input and medical parameters. It combines machine learning with an intuitive web interface to provide quick, data-driven health insights.
 
-The core of this phase predicts heart disease risk based on patient vital metrics and historical data, leveraging the UCI Heart Disease Dataset.
+---
 
-## Project Structure
-- `frontend/`: The React+Vite web application featuring a deep-themed, clean healthcare interface with dynamic interactive reporting graphs.
-- `main.py`: The FastAPI backend application simulating the secure medical data API and serving the ML model.
-- `train_model.py`: Automates the ML pipeline (data fetching, imputation, scaling, Random Forest training) and exports the diagnostic model as `medimind_model.joblib`.
-- `verify_model.py`: Local terminal verification logic to simulate live inference using the `.joblib` export.
+## 🎯 Problem Statement  
+Early detection of heart-related risks is crucial, but many people lack access to quick and understandable preliminary analysis tools. MediMind aims to bridge this gap by providing an easy-to-use system for basic health risk assessment.
 
-## Setup Instructions
+---
 
-### 1. Backend Setup (FastAPI & ML)
+## ⚙️ How It Works  
+- User inputs medical parameters (age, cholesterol, blood pressure, etc.)  
+- Backend processes data using a trained machine learning model  
+- Model predicts risk level of heart disease  
+- Results are displayed through a clean and interactive dashboard  
 
-1. **Create and Activate Virtual Environment**
-   ```bash
-   python -m venv venv
-   ```
-   - On Windows: `venv\Scripts\activate`
-   - On macOS/Linux: `source venv/bin/activate`
+---
 
-2. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+## ✨ Features  
+- 🧠 Machine learning-based prediction system  
+- 📊 Interactive dashboard with clear outputs  
+- ⚡ FastAPI backend for real-time inference  
+- 🎨 Clean and modern UI (React + Vite)  
+- 🔍 Uses real medical dataset (UCI Heart Disease Dataset)  
+- 📈 Scalable architecture for future expansion  
 
-3. **Train the Initial Model (Optional)**
-   The repo may include a pre-trained model (`medimind_model.joblib`). To retrain or fetch fresh data:
-   ```bash
-   python train_model.py
-   ```
+---
 
-4. **Run the Backend Server**
-   ```bash
-   python main.py
-   ```
-   *Alternatively, run `uvicorn main:app --reload`. The backend routes through `http://localhost:8000`.*
+## 🛠 Tech Stack  
 
-### 2. Frontend Setup (React + Vite)
+**Frontend:**  
+- React, Vite, CSS  
 
-1. **Navigate to the frontend directory**
-   ```bash
-   cd frontend
-   ```
+**Backend:**  
+- Python, FastAPI, Uvicorn  
 
-2. **Install Node modules**
-   ```bash
-   npm install
-   ```
+**Machine Learning:**  
+- Scikit-learn, Pandas, NumPy  
 
-3. **Run the Development UI**
-   ```bash
-   npm run dev
-   ```
-   *The premium clinical dashboard will be accessible locally at `http://localhost:5173`. Ensure the FastAPI server is actively routing requests on port 8000.*
+---
 
-## Technologies
-- **Frontend**: React.js, Vite, Framer Motion, Vanilla CSS (Premium Startup Theming), Lucide React
-- **Backend**: Python, FastAPI, Uvicorn, Pydantic
-- **Machine Learning**: Scikit-Learn, Pandas, NumPy, Joblib
+## 📂 Project Structure  
+- `frontend/` → React-based UI  
+- `main.py` → FastAPI backend serving ML model  
+- `train_model.py` → Model training pipeline  
+- `verify_model.py` → Local testing of model inference  
+
+---
+
+## 🚀 Setup Instructions  
+
+### 🔹 Backend Setup  
+```bash
+python -m venv venv
+venv\Scripts\activate   # Windows
+source venv/bin/activate  # macOS/Linux
+
+pip install -r requirements.txt
+python main.py
