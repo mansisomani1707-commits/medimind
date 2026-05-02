@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Premium Healthcare Theme */
+  --bg-body: #F4F7FB; 
+  --bg-card: #FFFFFF; 
+  --bg-input: #F8FAFC;
+  --bg-result-highlight: linear-gradient(to bottom right, #FFFFFF, #F8FAFF);
+  
+  /* Core Brand Colors */
+  --primary-blue: #1E40AF;
+  --primary-blue-hover: #1E3A8A;
+  --primary-light: #EFF6FF;
+  
+  --accent-cyan: #06B6D4;
+  
+  /* Semantic Status Colors */
+  --success-green: #10B981;
+  --warning-yellow: #F59E0B;
+  --danger-red: #EF4444;
+  
+  /* Typography Scale */
+  --text-main: #0F172A; 
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-faint: #CBD5E1;
+  
+  /* Deep Elevation System - Borderless */
+  --border-light: #E2E8F0;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.05); /* Softer form cards */
+  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.08); /* Deep result cards */
+  --shadow-xl: 0 30px 60px -12px rgba(30, 64, 175, 0.1); /* Result highlight */
+  --shadow-blue-glow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Base Layout Wrapper */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Premium Navigation Header */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  letter-spacing: -0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.nav-btn:hover {
+  color: var(--primary-blue);
+}
+
+.nav-btn.active {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Layout - Asymmetric Premium Display */
+.main-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4rem; /* More breathing room */
+  padding-bottom: 4rem;
+}
+
+/* Form Area (Secondary Importance) */
+.patient-panel {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Result Area (Primary Importance) */
+.result-panel {
+  flex: 0 0 52%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 1100px) {
+  .main-content { 
+    flex-direction: column; 
+    gap: 3rem;
+  }
+  .patient-panel, .result-panel {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+/* Layered Sub-Cards */
+.premium-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  /* Removed border */
+}
+
+/* Make primary result distinct */
+.premium-result {
+  background: var(--bg-result-highlight);
+  box-shadow: var(--shadow-xl);
+}
+
+.premium-card-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.premium-card-title {
+  font-size: 1.5rem; /* Noticeably larger headers */
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.03em;
+}
+
+/* Inputs & Form Groupings */
+.form-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2.5rem;
+  /* Missing top borders intentionally, spacing defines section */
+}
+
+.form-section-header {
+  font-size: 1.35rem; /* Larger Section Titles */
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+}
+
+/* Softer inputs text */
+.input-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted); /* Softer */
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.input-helper {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-top: 0.35rem;
+}
+
+/* Premium Inputs with glow */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-muted);
+}
+
+.input-field, .select-field {
+  width: 100%;
+  background: var(--bg-body); /* Softer background, no strict borders */
+  border: 1px solid transparent; 
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  padding: 0.85rem 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.input-field.has-icon, .select-field.has-icon {
+  padding-left: 2.75rem;
+}
+
+.input-field:focus, .select-field:focus {
+  outline: none;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-blue-glow);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--primary-blue);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  padding: 1.2rem 2.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.3);
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
+}
+
+.btn-primary:disabled {
+  background: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Results Gauge - Absurdly massive and clear */
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  margin: 1.5rem 0 3rem 0;
+}
+
+.gauge-arc {
+  position: relative;
+  width: 300px; /* Scaled up heavily */
+  height: 150px;
+  overflow: hidden;
+}
+
+.gauge-circle-bg {
+  fill: none;
+  stroke: #F1F5F9;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.gauge-circle-fill {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-content {
+  position: absolute;
+  bottom: -10px; 
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gauge-percent {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 5rem; /* Massive focal point */
+  line-height: 1;
+  color: var(--text-main);
+  letter-spacing: -0.05em;
+}
+
+.gauge-label {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.risk-safe .gauge-percent { color: var(--success-green); }
+.risk-warn .gauge-percent { color: var(--warning-yellow); }
+.risk-danger .gauge-percent { color: var(--danger-red); }
+
+/* XAI & Explanations */
+.explanation-block {
+  background: var(--primary-light);
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-lg);
+  margin-top: 1rem;
+}
+
+.explanation-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.explanation-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.risk-safe .explanation-block { background: rgba(16, 185, 129, 0.05); color: #065F46; }
+.risk-warn .explanation-block { background: rgba(245, 158, 11, 0.05); color: #92400E; }
+.risk-danger .explanation-block { background: rgba(239, 68, 68, 0.05); color: #991B1B; }
+
+/* Dynamic Result Panel Shadows */
+.premium-result.risk-safe { box-shadow: 0 30px 60px -12px rgba(16, 185, 129, 0.12); }
+.premium-result.risk-warn { box-shadow: 0 30px 60px -12px rgba(245, 158, 11, 0.12); }
+.premium-result.risk-danger { box-shadow: 0 30px 60px -12px rgba(239, 68, 68, 0.12); }
+
+/* Chart Area */
+.history-chart {
+  width: 100%;
+  height: 160px;
+  background: transparent;
+  margin-top: 1rem;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-area {
+  fill: url(#chartGradient);
+}
+
+.chart-dot {
+  fill: var(--bg-card);
+  stroke: var(--primary-blue);
+  stroke-width: 3;
+}
